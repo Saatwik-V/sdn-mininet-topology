@@ -164,6 +164,22 @@ When a packet arrives at the switch:
 
 ---
 
+## 🧰 Before you start
+
+You need a Linux machine (a virtual machine is fine) with root access, because Mininet creates virtual switches and hosts.
+
+```bash
+sudo apt update
+sudo apt install mininet openvswitch-switch git     # Mininet and Open vSwitch
+git clone https://github.com/noxrepo/pox ~/pox      # the POX controller
+git clone https://github.com/Saatwik-V/sdn_mininet_cs509
+cp sdn_mininet_cs509/controller/topo_detect.py ~/pox/ext/    # POX loads modules from pox/ext
+```
+
+Why the copy: Step 1 starts POX with `topo_detect` as a component, and POX looks for components in its own `ext/` folder. Run Step 1 from `~/pox` and Step 2 from the `sdn_mininet_cs509` folder, in two terminals, so that `topology/topo.py` is found. The package names are the Ubuntu and Debian ones; on other distributions install Mininet and Open vSwitch from their own instructions.
+
+---
+
 ## ⚙️ Detailed Execution Steps
 
 ### Step 1: Start POX Controller
